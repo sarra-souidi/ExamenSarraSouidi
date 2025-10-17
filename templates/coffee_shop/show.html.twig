@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<h1>{{ title }}</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for shop in coffeeShops %}
+        <tr>
+            <td>{{ shop.id }}</td>
+            <td>{{ shop.name }}</td>
+            <td>{{ shop.location }}</td>
+            <td>{{ shop.available ? 'Yes' : 'No' }}</td>
+            <td>
+                <a href="{{ path('app_coffee_shop_details', {'id': shop.id}) }}" class="btn btn-info btn-sm">Details</a>
+                <a href="{{ path('app_coffee_shop_edit', {'id': shop.id}) }}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="{{ path('app_coffee_shop_delete', {'id': shop.id}) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="5">No coffee shops found.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_coffee_shop_new') }}" class="btn btn-success mt-3">Add New Coffee Shop</a>
+{% endblock %}

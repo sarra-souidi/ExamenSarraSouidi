@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de l'étudiant{% endblock %}
+
+{% block body %}
+    <h1>Détails de l'étudiant</h1>
+
+    {% if etudiant %}
+        <ul>
+            <li><strong>ID :</strong> {{ etudiant.id }}</li>
+            <li><strong>Nom :</strong> {{ etudiant.Nom }}</li>
+            <li><strong>Prénom :</strong> {{ etudiant.Prenom }}</li>
+            <li><strong>Âge :</strong> {{ etudiant.Age }}</li>
+            <li><strong>Classe :</strong> {{ etudiant.Classe }}</li>
+        </ul>
+        <a href="{{ path('app_etudiant_list') }}">← Retour à la liste</a>
+
+        {% if etudiant.picture %}
+            <img src="{{ asset('uploads/etudiants/' ~ etudiant.picture) }}" 
+                 alt="Photo de {{ etudiant.Prenom }}" 
+                 style="width:150px; border-radius:10px;">
+        {% else %}
+            <p><em>Aucune photo disponible</em></p>
+        {% endif %}
+
+    {% else %}
+        <p style="color: red;">Aucun étudiant trouvé avec ce prénom.</p>
+        <a href="{{ path('app_etudiant_list') }}">← Retour à la liste</a>
+    {% endif %}
+{% endblock %}

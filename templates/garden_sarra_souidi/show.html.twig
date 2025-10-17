@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">{{ title }}</h1>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Localisation</th>
+            <th>Statut</th>
+            <th>Date de visite</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for garden in gardens %}
+        <tr>
+            <td>{{ garden.id }}</td>
+            <td>{{ garden.name }}</td>
+            <td>{{ garden.location }}</td>
+            <td>{{ garden.status ? 'Ouvert' : 'Fermé' }}</td>
+            <td>{{ garden.visitDate ? garden.visitDate|date('d/m/Y') : '-' }}</td>
+            <td>
+                <a href="{{ path('app_garden_details', {'id': garden.id}) }}" class="btn btn-info btn-sm">Détails</a>
+                <a href="{{ path('app_garden_edit', {'id': garden.id}) }}" class="btn btn-primary btn-sm">Modifier</a>
+                <a href="{{ path('app_garden_delete', {'id': garden.id}) }}" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce jardin ?');">Supprimer</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6" class="text-center">Aucun jardin trouvé.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_garden_new') }}" class="btn btn-success mt-3">+ Ajouter un nouveau jardin</a>
+{% endblock %}

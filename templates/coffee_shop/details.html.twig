@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Coffee Shop Details{% endblock %}
+
+{% block body %}
+<h1>Coffee Shop Details</h1>
+
+<div class="card" style="width: 30rem;">
+    <div class="card-body">
+        <h5 class="card-title">{{ coffeeShop.name }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">ID: {{ coffeeShop.id }}</h6>
+        <p class="card-text">
+            Location: {{ coffeeShop.location }}<br>
+            Available: {{ coffeeShop.available ? 'Yes' : 'No' }}<br>
+            Contract Date: {{ coffeeShop.contractionDate|date('Y-m-d') }}<br>
+        </p>
+    </div>
+</div>
+
+<a href="{{ path('app_coffee_shop_index') }}" class="btn btn-secondary mt-3">Back to list</a>
+{% endblock %}

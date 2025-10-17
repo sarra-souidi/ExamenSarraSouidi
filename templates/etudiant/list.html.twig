@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des étudiants{% endblock %}
+
+{% block body %}
+<h1>Liste des étudiants</h1>
+
+<ul>
+    {% for etudiant in etudiants %}
+        <li>
+            {% if etudiant.picture %}
+                <img src="{{ asset('uploads/etudiants/' ~ etudiant.picture) }}" alt="{{ etudiant.Nom }}" width="150"><br>
+            {% else %}
+                <em>Aucune photo</em><br>
+            {% endif %}
+
+            <strong>{{ etudiant.Nom }} {{ etudiant.Prenom }}</strong><br>
+            Âge : {{ etudiant.age }}<br>
+            Classe : {{ etudiant.Classe }}<br>
+
+            <!-- Bouton Modifier -->
+            <a href="{{ path('app_etudiant_edit', {'id': etudiant.id}) }}">Modifier</a>
+
+            <!-- Formulaire Supprimer -->
+            <form method="post" action="{{ path('app_etudiant_delete', {'id': etudiant.id}) }}" style="display:inline;">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ etudiant.id) }}">
+                <button type="submit">Supprimer</button>
+            </form>
+        </li>
+    {% else %}
+        <li>Aucun étudiant trouvé</li>
+    {% endfor %}
+</ul>
+
+<!-- Bouton pour créer un nouvel étudiant -->
+<a href="{{ path('app_etudiant_create') }}">Ajouter un étudiant</a>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">{{ title }}</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4>{{ garden.name }}</h4>
+            <p><strong>Localisation :</strong> {{ garden.location }}</p>
+            <p><strong>Statut :</strong> {{ garden.status ? 'Ouvert' : 'Fermé' }}</p>
+            <p><strong>Date de visite :</strong> {{ garden.visitDate ? garden.visitDate|date('d/m/Y') : '-' }}</p>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ path('app_garden_index') }}" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+</div>
+{% endblock %}
